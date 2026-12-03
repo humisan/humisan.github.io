@@ -22,7 +22,7 @@ export default function Portrait() {
         frame.current?.style.setProperty('--tilt-y', '0deg');
       }}>
       <Image src="/profile-summer.png" alt={t('hero.image')} width={1024} height={1024} priority sizes="(max-width: 700px) 82vw, (max-width: 1000px) 42vw, 440px" className="portrait-image" />
-      <span className="portrait-caption"><span>SUMMER MODE</span><Icon name="glasses" /></span>
+      <span className="portrait-caption"><span>humisan</span><Icon name="glasses" /></span>
     </button>
     {party && <div className="portrait-confetti" aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <span key={index} style={{ '--i': index } as React.CSSProperties}><Icon name="glasses" /></span>)}</div>}
   </div>;

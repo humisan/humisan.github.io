@@ -7,6 +7,13 @@ const html = await readFile(new URL('out/index.html', root), 'utf8');
 const serverHtml = await readFile(new URL('out/servers/index.html', root), 'utf8');
 const linksHtml = await readFile(new URL('out/links/index.html', root), 'utf8');
 
+test('the home poster exports its background and links directly to the music section', async () => {
+  await access(new URL('out/night-street.webp', root));
+  assert.match(html, /href="\/about\/#music"/);
+  const about = await readFile(new URL('out/about/index.html', root), 'utf8');
+  assert.match(about, /id="music"/);
+});
+
 test('the exported page presents the confirmed server names and roles without exposing individual plugins', () => {
   for (const value of ['GankMC', 'Owner / Founder', 'LzPvP', 'Admin', '日ノ本鯖', 'Dev', 'Java']) assert.ok(serverHtml.includes(value) || html.includes(value), `Missing public profile content: ${value}`);
   for (const value of ['HopperLimit', 'TownyDiscord', 'Towny-Discord']) assert.ok(!(html + serverHtml).includes(value), 'Individual plugin names must remain unpublished');

@@ -48,7 +48,7 @@ function SiteChrome({ children }: { children: ReactNode }) {
 function MaterialTheme({ children }: { children: ReactNode }) {
   const { theme } = useTheme();
   const materialTheme = useMemo(() => createTheme({
-    palette: { mode: theme, primary: { main: theme === 'dark' ? '#89c7ff' : '#125fca' }, secondary: { main: '#9183cd' } },
+    palette: { mode: theme, primary: { main: theme === 'dark' ? '#f5a29b' : '#8e2927' }, secondary: { main: '#9183cd' } },
     typography: { fontFamily: 'Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif', button: { textTransform: 'none' } },
     shape: { borderRadius: 2 },
     components: {
